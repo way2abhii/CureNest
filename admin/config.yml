@@ -1,0 +1,53 @@
+# Cure Nest Global admin (Sveltia CMS). Edit "repo" after you create the GitHub repository.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/curenestglobal   # <-- change this
+  branch: main
+media_folder: img/uploads
+public_folder: /img/uploads
+site_url: https://curenestglobal.in
+display_url: https://curenestglobal.in
+locale: en
+collections:
+  - name: data
+    label: Website content
+    files:
+      - name: products
+        label: Products
+        file: products.json
+        format: json
+        fields:
+          - label: Products
+            name: products
+            widget: list
+            label_singular: product
+            summary: "{{fields.name}} - {{fields.category}}"
+            fields:
+              - {label: ID (any unique number), name: id, widget: number, value_type: int}
+              - {label: Product name, name: name, widget: string}
+              - {label: Generic / salt name, name: generic, widget: string, required: false}
+              - label: Category
+                name: category
+                widget: select
+                options: ["Antibiotics","Antifungal & Antiparasitic","Pain & Fever","Gastro Care","Diabetes & Metabolic","Thyroid","Cardiac & BP","Oncology (Institutional)","Men's Health","Gout & Bone","Neuro & De-addiction","Respiratory","Injectables","Vitamins & Supplements","Dermatology","Veterinary"]
+              - {label: Form, name: form, widget: string, hint: "Tablet, Capsule, Injection..."}
+              - {label: Strengths, name: strengths, widget: string, default: On request}
+              - {label: Prescription only (Rx), name: rx, widget: boolean, default: false}
+              - {label: Short description, name: description, widget: text, required: false}
+              - {label: Show in Featured, name: featured, widget: boolean, default: false}
+              - {label: Photo, name: image, widget: image, required: false}
+      - name: site
+        label: Company details and licences
+        file: site.json
+        format: json
+        fields:
+          - {label: Company name, name: company, widget: string}
+          - {label: Email, name: email, widget: string}
+          - {label: Phone, name: phone, widget: string, required: false}
+          - {label: WhatsApp number (digits with country code, e.g. 919876543210), name: whatsapp, widget: string, required: false}
+          - {label: Address, name: address, widget: text, required: false}
+          - {label: Business hours, name: hours, widget: string, required: false}
+          - {label: Drug licence number, name: drug_licence, widget: string, required: false}
+          - {label: GSTIN, name: gstin, widget: string, required: false}
+          - {label: IEC, name: iec, widget: string, required: false}
+          - {label: Certifications (e.g. ISO 9001, WHO-GMP partners), name: certifications, widget: string, required: false}
