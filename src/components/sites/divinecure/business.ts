@@ -28,5 +28,5 @@ export const business = {
   /** Email addresses shown in the Contact Us block. */
   emails: ["curenestglobal@gmail.com", "Enquirycurenestglobal@gmail.com"],
   /** Website used in the share links (Facebook / LinkedIn / X). */
-  siteUrl: "",
+  siteUrl: "https://curenestglobal.vercel.app/",
 };

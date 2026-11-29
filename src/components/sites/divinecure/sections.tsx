@@ -1,12 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
-import { categories, featured, featuredRow, productSections, reviews, SOURCE_ORIGIN, type Product } from "./data";
+import { categories, featured, featuredRow, productSections, reviews, type Product } from "./data";
 import { business } from "./business";
 import { QuoteButton } from "./quote";
 
 const ICON = "/sites/divinecure/icons";
+const SCROLL_OFFSET = { scrollMarginTop: 70 };
 
-function Chevron() {
-  return <img src={`${ICON}/chevSmall.svg`} alt="" width={7} height={10} />;
+export function slug(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 function Price({ p }: { p: Product }) {
@@ -34,7 +35,7 @@ function Specs({ p }: { p: Product }) {
 
 export function ProductCard({ p }: { p: Product }) {
   return (
-    <div className="dc-card">
+    <div className="dc-card" data-product={p.name}>
       <a href={p.href} className="dc-card-img">
         <img src={p.img} alt={p.name} loading="lazy" />
       </a>
@@ -79,7 +80,7 @@ export function Banner() {
       <div className="dc-container">
         <div className="dc-banner-top">
           {featured.map((p) => (
-            <div key={p.name} className="dc-feat">
+            <div key={p.name} className="dc-feat" data-product={p.name}>
               <a href={p.href} className="dc-feat-img">
                 <img src={p.img} alt={p.name} />
               </a>
@@ -95,7 +96,7 @@ export function Banner() {
               </div>
             </div>
           ))}
-          <a href={`${SOURCE_ORIGIN}products-and-services.html`} className="dc-range">
+          <a href="#products" className="dc-range">
             <img className="bg" src="/sites/divinecure/hucog-10000iu-hp-injection-250x250.jpg" alt="Hucog 10000Iu Hp Injection" />
             <span>
               View Complete
@@ -123,21 +124,16 @@ const facts: { icon: string; title: string; value?: string; sprite?: string }[] 
   { icon: "about4", title: "Annual Turnover", value: business.annualTurnover },
   { icon: "about5", title: "Import Export Code (IEC)", value: business.importExportCode },
   { icon: "about6", title: "GST No.", value: business.gstNo },
-  { icon: "", title: "Trustseal Verified", sprite: "dc-ts-about" },
-  { icon: "", title: "IndiaMART Verified Exporter", sprite: "dc-exporter" },
 ];
 
 export function About() {
   return (
-    <section className="dc-about">
+    <section id="about-us" className="dc-about" style={SCROLL_OFFSET}>
       <div className="dc-container">
         <div className="dc-about-row">
           <div className="dc-about-left">
             <h2>WELCOME TO</h2>
             <h3>{business.name}</h3>
-            <a href={`${SOURCE_ORIGIN}profile.html`} className="more">
-              Read More...
-            </a>
             <p className="touch">GET IN TOUCH WITH US FOR BEST DEALS</p>
             <QuoteButton>Contact Us</QuoteButton>
           </div>
@@ -162,27 +158,17 @@ export function About() {
 
 export function ProductSections() {
   return (
-    <section className="dc-products">
+    <section id="products" className="dc-products" style={SCROLL_OFFSET}>
       <div className="dc-container">
         <div className="dc-head">
           <h2>
-            <a href={`${SOURCE_ORIGIN}products-and-services.html`}>Products &amp; Services</a>
+            Products &amp; Services
           </h2>
-          <a href={`${SOURCE_ORIGIN}products-and-services.html`} className="dc-va">
-            <span>View All categories</span>
-            <Chevron />
-          </a>
         </div>
         {productSections.map((s) => (
-          <div key={s.title} className="dc-sub">
+          <div key={s.title} id={slug(s.title)} className="dc-sub" style={SCROLL_OFFSET}>
             <div className="dc-sub-head">
-              <h3>
-                <a href={s.href}>{s.title}</a>
-              </h3>
-              <a href={s.href} className="dc-va">
-                <span>View All</span>
-                <Chevron />
-              </a>
+              <h3>{s.title}</h3>
             </div>
             <div className="dc-grid5">
               {s.products.map((p) => (
@@ -222,14 +208,10 @@ const satisfaction: [string, number][] = [
 
 export function Reviews() {
   return (
-    <section className="dc-reviews">
+    <section id="reviews" className="dc-reviews" style={SCROLL_OFFSET}>
       <div className="dc-container">
         <div className="dc-head">
           <h2>Ratings &amp; Reviews</h2>
-          <a href={`${SOURCE_ORIGIN}testimonial.html`} className="dc-va">
-            <span>View All</span>
-            <Chevron />
-          </a>
         </div>
       </div>
       <div className="dc-rev-stats">
@@ -302,11 +284,6 @@ export function Reviews() {
             </div>
           ))}
         </div>
-        <div className="mt-[20px] flex justify-center">
-          <a href={`${SOURCE_ORIGIN}testimonial.html#reviewsratings`} className="dc-btn">
-            View More Reviews
-          </a>
-        </div>
       </div>
     </section>
   );
@@ -314,9 +291,9 @@ export function Reviews() {
 
 export function Footer() {
   const company: [string, string][] = [
-    ["About Us", "profile.html"],
-    ["Testimonial", "testimonial.html"],
-    ["Sitemap", "sitemap.html"],
+    ["About Us", "#about-us"],
+    ["Products & Services", "#products"],
+    ["Testimonial", "#reviews"],
   ];
   const cats = categories.map((c) => [c.name, c.href]);
   const share = shareLinks();
@@ -329,7 +306,7 @@ export function Footer() {
             <ul>
               {company.map(([t, h]) => (
                 <li key={t}>
-                  <a href={SOURCE_ORIGIN + h}>{t}</a>
+                  <a href={h}>{t}</a>
                 </li>
               ))}
               <li>
@@ -339,7 +316,7 @@ export function Footer() {
           </div>
           <div>
             <h3>
-              <a href={`${SOURCE_ORIGIN}products-and-services.html`}>Products &amp; Services</a>
+              <a href="#products">Products &amp; Services</a>
             </h3>
             <ul className="grid grid-cols-2" style={{ gridAutoFlow: "column", gridTemplateRows: "repeat(5, 30px)" }}>
               {cats.map(([t, h]) => (
@@ -348,7 +325,7 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <a href={`${SOURCE_ORIGIN}products-and-services.html`} className="inline-flex items-center gap-[16px]" style={{ fontSize: 18, fontWeight: 500 }}>
+                <a href="#products" className="inline-flex items-center gap-[16px]" style={{ fontSize: 18, fontWeight: 500 }}>
                   View All
                   <img src={`${ICON}/footerArrow.svg`} alt="" width={24} height={24} />
                 </a>
@@ -372,20 +349,8 @@ export function Footer() {
       <div className="dc-footer-bottom">
         <div className="dc-container">
           <p>
-            ©<strong>{business.name}</strong>. All Rights Reserved (
-            <a href="https://www.indiamart.com/terms-of-use.html" target="_blank" rel="noreferrer">
-              <u>Terms of Use</u>
-            </a>
-            )
-            <br />
-            Developed and Managed by{" "}
-            <a href="https://corporate.indiamart.com" target="_blank" rel="noreferrer">
-              <u>IndiaMART InterMESH Limited</u>
-            </a>
+            ©<strong>{business.name}</strong>. All Rights Reserved
           </p>
-          <a href="https://www.indiamart.com" target="_blank" rel="noreferrer" aria-label="IndiaMART Member">
-            <span className="dc-sprite dc-im-member" />
-          </a>
         </div>
       </div>
     </footer>

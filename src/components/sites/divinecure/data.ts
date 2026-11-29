@@ -1,4 +1,3 @@
-// Generated from https://www.divinecurepharmaceuticals.com/ (extracted 2026-11-29).
 // Product, category and review content is the source's real content.
 
 export type Product = {
@@ -24,47 +23,45 @@ export type Review = {
   likes: string[];
 };
 
-export const SOURCE_ORIGIN = "https://www.divinecurepharmaceuticals.com/";
-
 export const categories: Category[] = [
   {
     "name": "Pharmaceutical Tablets",
-    "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablets.html",
+    "href": "#pharmaceutical-tablets",
     "img": "/sites/divinecure/prucalopride-2mg-tablets-125x125.jpeg"
   },
   {
     "name": "Pharmaceutical Capsules",
-    "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-capsules.html",
+    "href": "#pharmaceutical-capsules",
     "img": "/sites/divinecure/acamprol-125x125.png"
   },
   {
     "name": "Pharmaceutical Tablet",
-    "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablet.html",
+    "href": "#products",
     "img": "/sites/divinecure/acampol-tab-125x125.jpg"
   },
   {
     "name": "Pharmaceutical Injection",
-    "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-injection.html",
+    "href": "#pharmaceutical-injection",
     "img": "/sites/divinecure/iverjohn-6-ivermectin-6mg-tablets-125x125.jpeg"
   },
   {
     "name": "Anti Cancer Medicines",
-    "href": "https://www.divinecurepharmaceuticals.com/anti-cancer-medicines.html",
+    "href": "#products",
     "img": "/sites/divinecure/hcgcan-10000iu-125x125.jpg"
   },
   {
     "name": "Steroids",
-    "href": "https://www.divinecurepharmaceuticals.com/steroids.html",
+    "href": "#products",
     "img": "/sites/divinecure/winstrol-stanozolol-tablets-10-mg-125x125.png"
   },
   {
     "name": "Erectile Dysfunction Medicine",
-    "href": "https://www.divinecurepharmaceuticals.com/erectile-dysfunction-medicine.html",
+    "href": "#products",
     "img": "/sites/divinecure/malegra-dxt-plus-tablet-125x125.jpg"
   },
   {
     "name": "Pharma Tablets",
-    "href": "https://www.divinecurepharmaceuticals.com/pharma-tablets.html",
+    "href": "#products",
     "img": "/sites/divinecure/222mg-wormchrist-tablet-125x125.jpg"
   }
 ];
@@ -72,7 +69,7 @@ export const categories: Category[] = [
 export const featured: Product[] = [
   {
     "name": "Cipla Rotahaler Rotocaps",
-    "href": "https://www.divinecurepharmaceuticals.com/asthma-inhaler.html#cipla-rotahaler-rotocaps",
+    "href": "#products",
     "img": "/sites/divinecure/cipla-rotahaler-rotocaps-250x250.jpg",
     "price": "500",
     "unit": "/Box",
@@ -93,7 +90,7 @@ export const featured: Product[] = [
   },
   {
     "name": "DICRYSTICIN DS INJ",
-    "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablets.html#dicrysticin-ds-inj",
+    "href": "#pharmaceutical-tablets",
     "img": "/sites/divinecure/dicrysticin-ds-5gm-250x250.png",
     "price": "210",
     "unit": "/Vial",
@@ -117,7 +114,7 @@ export const featured: Product[] = [
 export const featuredRow: Product[] = [
   {
     "name": "4% HYDROBACT CREAM",
-    "href": "https://www.divinecurepharmaceuticals.com/anti-cancer-medicines.html#4-hydrobact-cream",
+    "href": "#products",
     "img": "/sites/divinecure/4-hydrobact-cream-250x250.jpg",
     "price": "120",
     "unit": "/Piece",
@@ -138,7 +135,7 @@ export const featuredRow: Product[] = [
   },
   {
     "name": "AVAFORCE Avanafil 100mg Tab",
-    "href": "https://www.divinecurepharmaceuticals.com/sildenafil-tablets.html#avaforce-avanafil-100mg-tab",
+    "href": "#products",
     "img": "/sites/divinecure/avaforce-100mg-tablets-1-250x250.jpg",
     "price": "384",
     "unit": "/Strip",
@@ -159,7 +156,7 @@ export const featuredRow: Product[] = [
   },
   {
     "name": "Apcalis Sx Oral Jelly 20 Mg",
-    "href": "https://www.divinecurepharmaceuticals.com/tadalafil.html#apcalis-sx-oral-jelly-20-mg",
+    "href": "#products",
     "img": "/sites/divinecure/20mg-apcalis-sx-oral-jelly-250x250.png",
     "price": "350",
     "unit": "/Box",
@@ -180,7 +177,7 @@ export const featuredRow: Product[] = [
   },
   {
     "name": "Hucog 5000 Iu Hp Injection",
-    "href": "https://www.divinecurepharmaceuticals.com/injections.html#hucog-5000-iu-hp-injection",
+    "href": "#products",
     "img": "/sites/divinecure/hucog-5000-iu-hp-injection-250x250.webp",
     "price": "410",
     "unit": "/Vial",
@@ -201,7 +198,7 @@ export const featuredRow: Product[] = [
   },
   {
     "name": "ASTHALIN Salbutamol 100mcg",
-    "href": "https://www.divinecurepharmaceuticals.com/eye-drops.html#asthalin-salbutamol-100mcg",
+    "href": "#products",
     "img": "/sites/divinecure/200md-asthalin-inhr-250x250.jpeg",
     "price": "290",
     "unit": "/Piece",
@@ -225,11 +222,11 @@ export const featuredRow: Product[] = [
 export const productSections: ProductSection[] = [
   {
     "title": "Pharmaceutical Tablets",
-    "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablets.html",
+    "href": "#pharmaceutical-tablets",
     "products": [
       {
         "name": "Prucalp Prucalopride 2mg Tablets",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablets.html#prucalp-prucalopride-2mg-tablets",
+        "href": "#pharmaceutical-tablets",
         "img": "/sites/divinecure/prucalopride-2mg-tablets-250x250.jpeg",
         "price": "800",
         "unit": "/Stripe",
@@ -250,7 +247,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "XEPAR Paroxetine 20 MG",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablets.html#xepar-paroxetine-20-mg",
+        "href": "#pharmaceutical-tablets",
         "img": "/sites/divinecure/20-mg-xepar-tablet-250x250.jpg",
         "price": "1,200",
         "unit": "/Box",
@@ -271,7 +268,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "Stemetil Md 5Mg Tablets",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablets.html#stemetil-md-5mg-tablets",
+        "href": "#pharmaceutical-tablets",
         "img": "/sites/divinecure/stemetil-md-5mg-tablets-250x250.jpg",
         "price": "230",
         "unit": "/Stripe",
@@ -292,7 +289,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "BECOZYMC CFORTE TAB",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablets.html#becozymc-cforte-tab",
+        "href": "#pharmaceutical-tablets",
         "img": "/sites/divinecure/becozymc-cforte-tab-250x250.jpg",
         "price": "41",
         "unit": "/Strip",
@@ -313,7 +310,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "Rybelsus Semaglutide Tablets 7mg",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-tablets.html#rybelsus-semaglutide-tablets-7mg",
+        "href": "#pharmaceutical-tablets",
         "img": "/sites/divinecure/7mg-rybelsus-tab-250x250.jpg",
         "price": "5,900",
         "unit": "/Strip",
@@ -336,11 +333,11 @@ export const productSections: ProductSection[] = [
   },
   {
     "title": "Pharmaceutical Capsules",
-    "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-capsules.html",
+    "href": "#pharmaceutical-capsules",
     "products": [
       {
         "name": "Acamprol 333 Mg Tablet",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-capsules.html#acamprol-333-mg-tablet",
+        "href": "#pharmaceutical-capsules",
         "img": "/sites/divinecure/acamprol-250x250.png",
         "price": "189",
         "unit": "/Stripe",
@@ -361,7 +358,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "Mastarix Drostanolone Propionate",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-capsules.html#mastarix-drostanolone-propionate",
+        "href": "#pharmaceutical-capsules",
         "img": "/sites/divinecure/mastarix-drostanolone-propionate-250x250.jpg",
         "price": "750",
         "unit": "/Box",
@@ -382,7 +379,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "Healpecia 1mg Tablet",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-capsules.html#healpecia-1mg-tablet",
+        "href": "#pharmaceutical-capsules",
         "img": "/sites/divinecure/healpecia-1mg-tablet-250x250.jpg",
         "price": "20",
         "unit": "/Stripe",
@@ -403,7 +400,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "Tamoxican 20 Tablet",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-capsules.html#tamoxican-20-tablet",
+        "href": "#pharmaceutical-capsules",
         "img": "/sites/divinecure/tamoxican-20-tablet-250x250.jpeg",
         "price": "50",
         "unit": "/Stripe",
@@ -424,7 +421,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "AMANTREL 100 MG",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-capsules.html#amantrel-100-mg",
+        "href": "#pharmaceutical-capsules",
         "img": "/sites/divinecure/amantrel-100-mg-tablet-250x250.jpg",
         "price": "280",
         "unit": "/Strip",
@@ -447,11 +444,11 @@ export const productSections: ProductSection[] = [
   },
   {
     "title": "Pharmaceutical Injection",
-    "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-injection.html",
+    "href": "#pharmaceutical-injection",
     "products": [
       {
         "name": "Iverjohn 6 Ivermectin 6mg Tablets",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-injection.html#iverjohn-6-ivermectin-6mg-tablets",
+        "href": "#pharmaceutical-injection",
         "img": "/sites/divinecure/iverjohn-6-ivermectin-6mg-tablets-250x250.jpeg",
         "price": "30",
         "unit": "/Stripe",
@@ -472,7 +469,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "ASTHALIN 200 MD",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-injection.html#asthalin-200-md",
+        "href": "#pharmaceutical-injection",
         "img": "/sites/divinecure/asthalin-inhaler-250x250.jpg",
         "price": "290",
         "unit": "/Pack",
@@ -493,7 +490,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "Ampoxin Ampicillin and Cloxacillin 500mg Capsules",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-injection.html#ampoxin-ampicillin-and-cloxacillin-500mg-capsules",
+        "href": "#pharmaceutical-injection",
         "img": "/sites/divinecure/ampoxin-500mg-capsules-250x250.png",
         "price": "1,200",
         "unit": "/Box",
@@ -514,7 +511,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "Acamptas Acamprosate Calcium 333 Tablet",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-injection.html#acamptas-acamprosate-calcium-333-tablet",
+        "href": "#pharmaceutical-injection",
         "img": "/sites/divinecure/acamptas-acamprosate-calcium-333-tablet-250x250.jpg",
         "price": "129",
         "unit": "/Stripe",
@@ -535,7 +532,7 @@ export const productSections: ProductSection[] = [
       },
       {
         "name": "ASCORCAN INJ IP",
-        "href": "https://www.divinecurepharmaceuticals.com/pharmaceutical-injection.html#ascorcan-inj-ip",
+        "href": "#pharmaceutical-injection",
         "img": "/sites/divinecure/ascorcan-inj-250x250.jpg",
         "price": "600",
         "unit": "/Box",

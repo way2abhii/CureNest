@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { business } from "./business";
-import { productSections, SOURCE_ORIGIN } from "./data";
+import { productSections } from "./data";
 import { requestQuote } from "./quote";
 
 const ICON = "/sites/divinecure/icons";
@@ -59,6 +59,7 @@ function SendEmail({ compact = false }: { compact?: boolean }) {
 export function Header() {
   const [fixed, setFixed] = useState(false);
   const [query, setQuery] = useState("");
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setFixed(window.scrollY > 100);
@@ -69,9 +70,19 @@ export function Header() {
 
   const onSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = query.trim();
+    const q = query.trim().toLowerCase();
     if (!q) return;
-    window.open(`${SOURCE_ORIGIN}search.html?ss=${encodeURIComponent(q)}`, "_blank", "noopener");
+    // Search the products on this page and scroll to the first match.
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-product]"));
+    const hit = cards.find((el) => (el.dataset.product ?? "").toLowerCase().includes(q));
+    if (!hit) {
+      setNotFound(true);
+      return;
+    }
+    setNotFound(false);
+    hit.scrollIntoView({ behavior: "smooth", block: "center" });
+    hit.classList.add("dc-search-hit");
+    window.setTimeout(() => hit.classList.remove("dc-search-hit"), 2000);
   };
 
   return (
@@ -99,15 +110,10 @@ export function Header() {
                     </span>
                   </p>
                 )}
-                <a href="https://buyer.indiamart.com/payment-protection" target="_blank" rel="noreferrer">
-                  <img src={`${ICON}/pay.svg`} alt="" width={17} height={17} />
-                  <b>Payment Protected</b>
-                </a>
               </div>
             </div>
           </div>
           <div className="dc-head-right">
-            <span className="dc-sprite dc-ts-header" title="TrustSEAL Verified" />
             <CallBox />
             <SendEmail />
           </div>
@@ -119,7 +125,7 @@ export function Header() {
           <div className="dc-container">
             <ul className="dc-menu">
               <li>
-                <a href={`${SOURCE_ORIGIN}products-and-services.html`}>
+                <a href="#products">
                   <MenuIcon />
                   Products &amp; Services
                 </a>
@@ -144,14 +150,14 @@ export function Header() {
                         </div>
                       ))}
                     </div>
-                    <a href={`${SOURCE_ORIGIN}products-and-services.html`} className="dc-btn dc-mega-all">
+                    <a href="#products" className="dc-btn dc-mega-all">
                       View All Categories
                     </a>
                   </div>
                 </div>
               </li>
               <li>
-                <a href={`${SOURCE_ORIGIN}profile.html`}>
+                <a href="#about-us">
                   About Us
                   <ChevronDown />
                 </a>
@@ -159,7 +165,7 @@ export function Header() {
                   <div className="dc-container">
                     <ul className="dc-mega-col">
                       <li>
-                        <a href={`${SOURCE_ORIGIN}testimonial.html`}>Testimonial</a>
+                        <a href="#reviews">Testimonial</a>
                       </li>
                     </ul>
                   </div>
@@ -174,7 +180,12 @@ export function Header() {
                 type="text"
                 placeholder="Search Products/Services"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setNotFound(false);
+                }}
+                title={notFound ? "No matching product found" : undefined}
+                style={notFound ? { outline: "2px solid #e53935" } : undefined}
                 aria-label="Search Products/Services"
               />
               <button type="submit">

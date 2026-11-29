@@ -271,3 +271,6 @@
   .dc-va { font-size: 13px; }
   .dc-head { display: none; }
 }
+
+/* On-page search match highlight */
+.dc-search-hit { outline: 3px solid #72ae44; outline-offset: 4px; transition: outline-color .3s; }
